@@ -15,7 +15,7 @@ COPY web/ ./
 RUN npm run check && npm test && npm run build
 
 # ---- 2. build the Go binary, with the UI embedded -----------------------------
-FROM golang:1.27.3-alpine@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS build
+FROM golang:1.27.5-alpine@sha256:5f45016684b61f62471a0fb44e9f5db16a4583df2cd2897c8e601123415c124d AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download && go mod verify
